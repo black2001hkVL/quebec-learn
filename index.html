@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quebec French Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .flip-card { background-color: transparent; width: 300px; height: 200px; perspective: 1000px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; }
+        .flipped { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 1rem; padding: 20px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .flip-card-front { background-color: #f3f4f6; color: black; border: 2px solid #3b82f6; }
+        .flip-card-back { background-color: #3b82f6; color: white; transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="bg-slate-100 flex flex-col items-center justify-center min-h-screen p-4">
+
+    <h1 class="text-2xl font-bold mb-6 text-slate-800">魁北克法文基礎學習</h1>
+    
+    <div class="flip-card" onclick="this.querySelector('.flip-card-inner').classList.toggle('flipped')">
+        <div class="flip-card-inner" id="card-inner">
+            <div class="flip-card-front">
+                <p class="text-3xl font-bold" id="french-text">Loading...</p>
+            </div>
+            <div class="flip-card-back">
+                <div>
+                    <p class="text-xl mb-2" id="meaning-text"></p>
+                    <p class="text-sm italic opacity-80" id="pronunciation-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8 flex gap-4">
+        <button onclick="prevCard()" class="px-4 py-2 bg-white border border-slate-300 rounded shadow hover:bg-slate-50">上一個</button>
+        <button onclick="nextCard()" class="px-4 py-2 bg-blue-600 text-white rounded shadow hover:bg-blue-700">下一個</button>
+    </div>
+
+    <script>
+        // 基礎魁北克法文數據
+        const cards = [
+            { f: "Bon matin !", m: "早晨！", p: "魁北克特有，法國較少用" },
+            { f: "Ça va bien ?", m: "你好嗎？", p: "回答常用 Pas pire (唔錯)" },
+            { f: "Bienvenue", m: "唔使客氣", p: "標準法文解 Welcome，魁北克解 You're welcome" },
+            { f: "Un char", m: "一部車", p: "標準法文用 Une voiture" },
+            { f: "C'est correct", m: "冇問題 / OK", p: "非常常用的口頭禪" }
+        ];
+
+        let currentIndex = 0;
+
+        function updateCard() {
+            document.getElementById('card-inner').classList.remove('flipped');
+            setTimeout(() => {
+                document.getElementById('french-text').innerText = cards[currentIndex].f;
+                document.getElementById('meaning-text').innerText = cards[currentIndex].m;
+                document.getElementById('pronunciation-text').innerText = cards[currentIndex].p;
+            }, 150);
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % cards.length;
+            updateCard();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+            updateCard();
+        }
+
+        updateCard();
+    </script>
+</body>
+</html>
